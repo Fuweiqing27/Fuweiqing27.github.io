@@ -5,6 +5,29 @@
 <section id="contents" aria-labelledby="contents-title"><h2 id="contents-title">文章目录</h2><ol class="list" id="post-list">
 <li><span class="number">01</span><a href="#01-sms-code">短信验证码究竟和谁配对？</a><p class="meta">从一个 Session 属性出发，区分找到验证码与确认收码手机号。</p></li>
 <li><span class="number">02</span><a href="#02-threadlocal">线程换了，登录状态为什么还在？</a><p class="meta">用两次请求分清：Session 跨请求保存登录身份，ThreadLocal 只在当前线程传递身份。</p></li>
+<li><span class="number">03</span><a href="#03-shared-login">两个 Tomcat 如何认出同一个用户？</a><p class="meta">Redis 登录 · 如果每次登录都会生成新的随机 Token，两台设备会自动共用一个 Token 吗？</p></li>
+<li><span class="number">04</span><a href="#04-token-renewal">看了半小时公开页面，怎么掉线了？</a><p class="meta">登录续期 · 匿名访问公开页和个人页，分别在哪一步放行或拒绝？</p></li>
+<li><span class="number">05</span><a href="#05-cache-write-order">先删缓存还是先改数据库？</a><p class="meta">缓存一致性 · 数据库提交成功，缓存删除失败，下一步由谁补救？</p></li>
+<li><span class="number">06</span><a href="#06-negative-cache">查不到的店铺也要缓存吗？</a><p class="meta">缓存穿透 · 店铺 99 在空标记过期前刚创建，怎样让它立刻可见？</p></li>
+<li><span class="number">07</span><a href="#07-hot-key-recheck">热点过期后，拿到锁为什么还要再查？</a><p class="meta">缓存击穿 · 缓存最初根本没有旧值时，逻辑过期能直接返回什么？</p></li>
+<li><span class="number">08</span><a href="#08-order-id">分库之后怎样生成订单号？</a><p class="meta">订单号 · 同一秒发出两笔订单，靠哪一段区分？</p></li>
+<li><span class="number">09</span><a href="#09-stock-guard">最后一件库存，两个请求都读到了 1</a><p class="meta">库存扣减 · 为什么严格比较旧库存会拒绝一笔本来能成交的订单？</p></li>
+<li><span class="number">10</span><a href="#10-spring-proxy">一人一单为什么牵涉 Spring 代理？</a><p class="meta">事务代理 · 把 return 拆成赋值和返回，哪个动作才可能经过代理？</p></li>
+<li><span class="number">11</span><a href="#11-unlock-after-commit">复盘：解锁时订单提交了吗？</a><p class="meta">提交与解锁 · 缓存重建要保护到回填结束，订单临界区则要保护到哪一步？</p></li>
+<li><span class="number">12</span><a href="#12-lock-owner">我检查过锁的主人，怎么还删了别人的锁？</a><p class="meta">分布式锁 · 旧线程就算没法删除新锁，还能继续修改什么？</p></li>
+<li><span class="number">13</span><a href="#13-lock-notification">订阅解锁通知之后，为什么还要抢一次？</a><p class="meta">锁重试 · 多个等待者都收到同一通知，锁会直接归被唤醒的线程吗？</p></li>
+<li><span class="number">14</span><a href="#14-lock-failover">有了看门狗，为什么还会同时持锁？</a><p class="meta">租期与故障转移 · 旧持有者的暂停时间超过租期，醒来后还应该把自己当锁的主人吗？</p></li>
+<li><span class="number">15</span><a href="#15-async-order">抢券先返回，谁在后台写订单？</a><p class="meta">异步下单 · 一百个线程调用同一个 Service 时，共享字段和方法局部变量分别是谁在用？</p></li>
+<li><span class="number">16</span><a href="#16-queue-ack">队列搬到 Redis，订单怎么还会丢？</a><p class="meta">消息可靠性 · 同一笔订单被投递第二次，怎样让库存不再扣一遍？</p></li>
+<li><span class="number">17</span><a href="#17-stream-new-pending">已经发到 80，为什么我答了 81？</a><p class="meta">Stream 消费组 · 写库和短信都要收到同一条消息，消费者组怎么划分？</p></li>
+<li><span class="number">18</span><a href="#18-stream-claim">消费者宕机后，谁来接手订单？</a><p class="meta">消息接管 · 只凭空闲 60 秒，能判断消费者是宕机还是写库很慢吗？</p></li>
+<li><span class="number">19</span><a href="#19-stock-compensation">重试一直失败，库存该退几次？</a><p class="meta">订单补偿 · 订单其实提交了，只是响应没回来，直接补偿会怎样？</p></li>
+<li><span class="number">20</span><a href="#20-order-timeline">复盘：从一把锁到一笔到账订单</a><p class="meta">秒杀流程复盘 · 在预扣后、提交后、确认后各中断一次，哪一步会重投，哪一步需要补偿？</p></li>
+<li><span class="number">21</span><a href="#21-like-zset">一个点赞按钮为什么需要有序集合？</a><p class="meta">有序集合 · 批量查出五人的资料后，在哪里恢复点赞顺序？</p></li>
+<li><span class="number">22</span><a href="#22-follow-cache-state">查不到关注记录，能说没关注吗？</a><p class="meta">关注关系 · 关注数为零的用户，怎么避免每次回源，又不把未加载当零？</p></li>
+<li><span class="number">23</span><a href="#23-feed-cursor">时间戳相同的动态，翻页时怎么不漏？</a><p class="meta">滚动分页 · 读到第三页的最后一条同分动态后，什么时候重置游标的计数？</p></li>
+<li><span class="number">24</span><a href="#24-geo-candidates">附近商户查询到底省了哪一步？</a><p class="meta">附近商户 · 两个商户在网格边界两边，为什么仍可能同时出现？</p></li>
+<li><span class="number">25</span><a href="#25-bitmap-hll">签到与访客统计分别需要什么答案？</a><p class="meta">签到与访客 · 月初第一天查询连续签到，只读本月位图够吗？</p></li>
 </ol></section><div class="entries" id="post-entries">
 <article id="01-sms-code" aria-labelledby="title-01"><header><p class="label">01 · 短信登录</p><h2 id="title-01">短信验证码究竟和谁配对？</h2><p>学黑马点评的短信登录时，我卡在了一个细节：登录表单明明同时传了手机号和验证码，为什么判断验证码对不对的那段代码，根本没用手机号？</p></header>
 <h3>我最初的判断</h3><p>我当时把这段逻辑理解成：后端用 Session ID 确定验证码来自哪个用户，实际配对的是「Session ID 和验证码」，而不是「手机号和验证码」。</p><p>前半句要改一个词：Session ID 找到的是<strong>会话</strong>，不是<strong>用户</strong>。登录前，服务端可以知道两次请求属于同一会话，却不能据此认定请求者是哪个账号。这版教学示例先从会话里取出保存的验证码，和表单里的验证码比较；手机号则用在后面的账号查询。两步回答的不是同一个问题。</p>
@@ -15,4 +38,73 @@
 <h3>让同一个线程接两个人的请求</h3><p>只盯着工作线程 T1：它先处理 A 的请求，再处理 B 的请求。第一次，拦截器从 A 请求对应的 Session 里取出 A，把它写进 T1 的 <code>ThreadLocal</code>。业务代码在 T1 里读到 A，请求处理完就调用 <code>remove()</code>。</p><p>第二次，T1 接到 B 的请求，拦截器重新从这次请求对应的 Session 读取身份。即使 B 没登录，清理过的 T1 也不会继续保留 A 的值。成立的条件不是「一个线程只服务一个人」，而是<strong>每次请求重新确定身份，并在处理结束后清理临时值</strong>。</p>
 <h3>现在我怎么解释</h3><p>在这个同步请求的示例里，<strong>Session 负责跨请求保存登录身份，ThreadLocal 负责在一次请求的同一线程内传递已经确认的身份</strong>。两次请求换了线程没有关系，因为拦截器每次都重新读取 Session。声明成 <code>static</code> 的可以是 <code>ThreadLocal</code> 实例，但每个线程读写的是自己的值，不是共用一个用户。这是 <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/ThreadLocal.html">Java 17 的 ThreadLocal 文档</a>里 <code>get()</code>、<code>set()</code> 和 <code>remove()</code> 的区别。</p>
 <p>我留给自己的问题是：如果 Service 把工作提交给线程池，为什么任务里直接调用同一个 <code>ThreadLocal.get()</code>，不能指望拿到发起请求的那位用户？</p><p class="source">学习来源：黑马程序员《黑马点评》课程的 Session 登录与登录拦截器示例。</p><p><a href="#contents">返回文章目录</a></p></article>
+<article id="03-shared-login" aria-labelledby="title-03"><header><p class="label">03 · Redis 登录</p><h2 id="title-03">两个 Tomcat 如何认出同一个用户？</h2><p>验证码是 A 发的，登录请求落到 B，B 去哪里找？我先想的是把 Session 数据搬进 Redis，但这没有说清每一步拿什么来查。</p></header>
+<h3>把场景走一遍</h3><p>发验证码时，A 用手机号构造 Redis 键，保存码并设有效期；B 收到手机号和验证码，用同一个键读码再比较。登录成功后则生成随机 Token，用它构造另一种键，保存用户信息并把 Token 返回给客户端。</p>
+<h3>现在我怎么解释</h3><p>下一个请求不管落在 A 还是 B，都用它带来的 Token 找有效的登录记录。Token 是查找用的键，不是先拿到用户再另外比较的值。两个实例共享的是存储，不是 JVM 内存。</p><p>我留给自己的问题：如果每次登录都会生成新的随机 Token，两台设备会自动共用一个 Token 吗？</p><p class="source">学习来源：黑马程序员《黑马点评》课程及相关学习记录。参考：<a href="https://redis.io/docs/latest/commands/get/">Redis GET</a>。</p><p><a href="#contents">返回文章目录</a></p></article>
+<article id="04-token-renewal" aria-labelledby="title-04"><header><p class="label">04 · 登录续期</p><h2 id="title-04">看了半小时公开页面，怎么掉线了？</h2><p>我原以为只要还在浏览网站，登录状态就会续期。但旧的登录拦截器排除了公开接口，续期逻辑也就跟着跳过了。</p></header>
+<h3>把场景走一遍</h3><p>把一次请求拆成两步：第一个拦截器尝试按 Token 读有效登录记录，查到才刷新有效期；没有有效身份也可以继续。第二个只保护需要登录的路径，没有身份才拒绝。</p>
+<h3>现在我怎么解释</h3><p>触发续期的是请求，不是页面开着。公开页若半小时没有任何相关请求，也不会凭空延长有效期。</p><p>我留给自己的问题：匿名访问公开页和个人页，分别在哪一步放行或拒绝？</p><p class="source">学习来源：黑马程序员《黑马点评》课程及相关学习记录。参考：<a href="https://redis.io/docs/latest/commands/expire/">Redis EXPIRE</a>。</p><p><a href="#contents">返回文章目录</a></p></article>
+<article id="05-cache-write-order" aria-labelledby="title-05"><header><p class="label">05 · 缓存一致性</p><h2 id="title-05">先删缓存还是先改数据库？</h2><p>我一开始把它看作一道二选一：只要挑对顺序，缓存就不会再读到旧值。沿着两个线程各走一遍，才看见窗口。</p></header>
+<h3>把场景走一遍</h3><p>哪怕先提交数据库再删缓存，读线程也可能在缓存未命中后，先从数据库拿到旧价格并暂停。写线程随后提交新价格并删缓存，读线程恢复时却把旧价格填回缓存。</p>
+<h3>现在我怎么解释</h3><p>先提交后删能避开先删后改的一类窗口，但不等于强一致。过期时间限制旧值存留多久，不能清掉已经回填的旧数据。删除失败还要有重试或修复路径。</p><p>我留给自己的问题：数据库提交成功，缓存删除失败，下一步由谁补救？</p><p class="source">学习来源：黑马程序员《黑马点评》课程及相关学习记录。</p><p><a href="#contents">返回文章目录</a></p></article>
+<article id="06-negative-cache" aria-labelledby="title-06"><header><p class="label">06 · 缓存穿透</p><h2 id="title-06">查不到的店铺也要缓存吗？</h2><p>当时我问，课程项目是用空值还是布隆过滤器。先拿一条确实不存在的记录来想，比背两种方案的名字直观。</p></header>
+<h3>把场景走一遍</h3><p>店铺 99 第一次缓存未命中，查数据库也没有，就写一个带短有效期的空标记。下一次看到标记，可以直接返回不存在；如果只是 Redis 没找到对应键，还不能判断数据库也没有。</p>
+<h3>现在我怎么解释</h3><p>这针对的是重复查询不存在的记录，不是许多真实店铺的缓存同时失效。如果每次都查一个从未见过的 ID，也仍可能回源。</p><p>我留给自己的问题：店铺 99 在空标记过期前刚创建，怎样让它立刻可见？</p><p class="source">学习来源：黑马程序员《黑马点评》课程及相关学习记录。</p><p><a href="#contents">返回文章目录</a></p></article>
+<article id="07-hot-key-recheck" aria-labelledby="title-07"><header><p class="label">07 · 缓存击穿</p><h2 id="title-07">热点过期后，拿到锁为什么还要再查？</h2><p>我原本以为缓存没命中、又抢到了锁，就轮到自己查数据库。关键却是这两个动作并不挨着发生。</p></header>
+<h3>把场景走一遍</h3><p>A、B 同时读到未命中。A 先拿锁，写回并释放；B 后拿锁，若直接回源，就会重复重建。在锁内再读一次，已有新值就直接返回。</p>
+<h3>现在我怎么解释</h3><p>逻辑过期是另一种取舍：旧值还在时，可以先返回旧值，再尝试让一个线程后台重建。它会容许短时读旧，也需要另想冷启动。</p><p>我留给自己的问题：缓存最初根本没有旧值时，逻辑过期能直接返回什么？</p><p class="source">学习来源：黑马程序员《黑马点评》课程及相关学习记录。</p><p><a href="#contents">返回文章目录</a></p></article>
+<article id="08-order-id" aria-labelledby="title-08"><header><p class="label">08 · 订单号</p><h2 id="title-08">分库之后怎样生成订单号？</h2><p>我一开始把券 ID 和订单 ID 混在一起，还把时间戳理解成能隐藏规律。同一张券可以有很多订单，唯一性说的是每笔订单。</p></header>
+<h3>把场景走一遍</h3><p>两个请求在同一秒取号，时间部分相同；用同一个 Redis 计数器原子递增，它们拿到不同序列。跨日期重置后可以再次出现序列 1，这时要靠不同的时间部分区分。</p>
+<h3>现在我怎么解释</h3><p>命名空间、时间基准、位宽和重置周期都要约定好，不能让自增部分越界后悄悄截断。顺序大致递增也不等于编号不可预测。</p><p>我留给自己的问题：同一秒发出两笔订单，靠哪一段区分？</p><p class="source">学习来源：黑马程序员《黑马点评》课程及相关学习记录。</p><p><a href="#contents">返回文章目录</a></p></article>
+<article id="09-stock-guard" aria-labelledby="title-09"><header><p class="label">09 · 库存扣减</p><h2 id="title-09">最后一件库存，两个请求都读到了 1</h2><p>我曾把读到的库存数当版本：只要库存变了就拒绝。但「和我刚读到的一样」比「还有货」更严格。</p></header>
+<h3>把场景走一遍</h3><p>A、B 都读到 10。A 扣掉一个后还剩 9，B 的旧版本已失效，但本来还有货。让数据库在同一句扣减中判断 stock &gt; 0，再检查影响行数：最后剩 1 件时，第一条扣成 0，第二条就不匹配。</p>
+<h3>现在我怎么解释</h3><p>这解决的是不让库存被扣成负数，不自动解决一人一单，也不等于整笔事务已经提交成功。</p><p>我留给自己的问题：为什么严格比较旧库存会拒绝一笔本来能成交的订单？</p><p class="source">学习来源：黑马程序员《黑马点评》课程及相关学习记录。</p><p><a href="#contents">返回文章目录</a></p></article>
+<article id="10-spring-proxy" aria-labelledby="title-10"><header><p class="label">10 · 事务代理</p><h2 id="title-10">一人一单为什么牵涉 Spring 代理？</h2><p>我当时卡在 this.method()：明明被调方法写了事务注解，为什么调用还可能没有新增的事务逻辑？</p></header>
+<h3>把场景走一遍</h3><p>在默认代理模式下，从外部经代理调用目标方法，事务逻辑才围住方法执行。目标对象通过 this 自调用并未经过代理。把外层取锁、经代理进入事务、事务完成后释放锁分开，顺序才清楚。</p>
+<h3>现在我怎么解释</h3><p>内层没触发事务增强，不代表此时一定没有事务：外层若已有事务，内层依然可能运行在里面。</p><p>我留给自己的问题：把 return 拆成赋值和返回，哪个动作才可能经过代理？</p><p class="source">学习来源：黑马程序员《黑马点评》课程及相关学习记录。参考：<a href="https://docs.spring.io/spring-framework/reference/core/aop/proxying.html">Spring AOP 代理机制</a>。</p><p><a href="#contents">返回文章目录</a></p></article>
+<article id="11-unlock-after-commit" aria-labelledby="title-11"><header><p class="label">11 · 提交与解锁</p><h2 id="title-11">复盘：解锁时订单提交了吗？</h2><p>我以为查重和插入都在锁里就够了，后来才发现插入语句执行完和事务提交是两个时刻。</p></header>
+<h3>把场景走一遍</h3><p>A 插入后先解锁，事务还没提交。B 拿到同一把锁，在此刻可能查不到 A 的未提交记录，也以为自己是第一单。顺序应是外层拿锁，经代理跑完事务，提交完成后再释放。</p>
+<h3>现在我怎么解释</h3><p>数据库的业务唯一约束，例如用户与券的组合唯一，可以继续守住「同一个用户同一张券只下一单」这条规则。</p><p>我留给自己的问题：缓存重建要保护到回填结束，订单临界区则要保护到哪一步？</p><p class="source">学习来源：黑马程序员《黑马点评》课程及相关学习记录。</p><p><a href="#contents">返回文章目录</a></p></article>
+<article id="12-lock-owner" aria-labelledby="title-12"><header><p class="label">12 · 分布式锁</p><h2 id="title-12">我检查过锁的主人，怎么还删了别人的锁？</h2><p>释放时先比对持有者标识，再删除锁，看起来没错。问题在于，这两步之间还可能发生别的事。</p></header>
+<h3>把场景走一遍</h3><p>A 读到自己的标识，随后暂停。锁到期，B 拿到新锁。A 恢复后如果直接删除，就删掉 B 的锁。应在获取时一起设置租期，释放时让 Redis 在同一段 Lua 脚本中比较标识并删除。</p>
+<h3>现在我怎么解释</h3><p>这一点防的是误删，不意味着租期过后的旧线程已经停止。最终写入仍需要相应的业务约束。</p><p>我留给自己的问题：旧线程就算没法删除新锁，还能继续修改什么？</p><p class="source">学习来源：黑马程序员《黑马点评》课程及相关学习记录。参考：<a href="https://redis.io/docs/latest/develop/clients/patterns/distributed-locks/">Redis 分布式锁</a>。</p><p><a href="#contents">返回文章目录</a></p></article>
+<article id="13-lock-notification" aria-labelledby="title-13"><header><p class="label">13 · 锁重试</p><h2 id="title-13">订阅解锁通知之后，为什么还要抢一次？</h2><p>用解锁通知替代频繁轮询后，我漏想了一小段时间：第一次抢失败之后，订阅建立之前。</p></header>
+<h3>把场景走一遍</h3><p>A 没抢到；B 正好在 A 订阅前释放并发出通知。A 若订阅后直接睡，可能等一条已经发过的消息。订阅建立后先再抢一次，收到通知醒来时也得重新抢。</p>
+<h3>现在我怎么解释</h3><p>可重入是另一个状态：同一持有者进入第二层时加一，退出一层只减一，最外层结束才真正释放。</p><p>我留给自己的问题：多个等待者都收到同一通知，锁会直接归被唤醒的线程吗？</p><p class="source">学习来源：黑马程序员《黑马点评》课程及相关学习记录。</p><p><a href="#contents">返回文章目录</a></p></article>
+<article id="14-lock-failover" aria-labelledby="title-14"><header><p class="label">14 · 租期与故障转移</p><h2 id="title-14">有了看门狗，为什么还会同时持锁？</h2><p>我曾把「业务跑得比租期久」和「主节点切换」放在一起。看门狗续期主要缓解前一个问题。</p></header>
+<h3>把场景走一遍</h3><p>A 在旧主节点加锁成功，但记录尚未复制，主节点就故障。被提升的副本没有那条锁，B 也可能加锁成功；此时 A 并不会因为新主节点不认识它就立刻停止。</p>
+<h3>现在我怎么解释</h3><p>自动续期不能把异步复制变成同步复制，也不能保证一个暂停过久的进程醒来时仍持有租约。</p><p>我留给自己的问题：旧持有者的暂停时间超过租期，醒来后还应该把自己当锁的主人吗？</p><p class="source">学习来源：黑马程序员《黑马点评》课程及相关学习记录。参考：<a href="https://redis.io/docs/latest/develop/clients/patterns/distributed-locks/">Redis 分布式锁</a>。</p><p><a href="#contents">返回文章目录</a></p></article>
+<article id="15-async-order" aria-labelledby="title-15"><header><p class="label">15 · 异步下单</p><h2 id="title-15">抢券先返回，谁在后台写订单？</h2><p>我以前把 Spring 单例和「只有一个线程」混为一谈，也没分清阻塞队列负责什么，消费者线程又负责什么。</p></header>
+<h3>把场景走一遍</h3><p>请求线程做完资格判断并入队后先返回已受理，消费者后台取出任务写数据库。队列空时消费者可以阻塞等待，不必在循环里一直检查。多个请求线程可以同时进入同一个 Service 对象。</p>
+<h3>现在我怎么解释</h3><p>已受理不等于已提交。进程内队列还没落到持久存储时，进程重启后，尚未消费的任务不会自动回来。</p><p>我留给自己的问题：一百个线程调用同一个 Service 时，共享字段和方法局部变量分别是谁在用？</p><p class="source">学习来源：黑马程序员《黑马点评》课程及相关学习记录。</p><p><a href="#contents">返回文章目录</a></p></article>
+<article id="16-queue-ack" aria-labelledby="title-16"><header><p class="label">16 · 消息可靠性</p><h2 id="title-16">队列搬到 Redis，订单怎么还会丢？</h2><p>我原以为把队列移到 Redis 就解决了丢单，但还要追问消息被取出后留在哪里。</p></header>
+<h3>把场景走一遍</h3><p>BRPOP 把元素返回给消费者的同时，也把它从列表移除。消费者刚取出就宕机，还没写库，这条消息不会自己回来。保留待确认记录则把「交给消费者」和「处理完成」分开。</p>
+<h3>现在我怎么解释</h3><p>反过来，若数据库提交了却没确认，消息可能重投。要用订单唯一约束和事务让重复处理不再多扣一次，不能认为每条消息只执行一次。</p><p>我留给自己的问题：同一笔订单被投递第二次，怎样让库存不再扣一遍？</p><p class="source">学习来源：黑马程序员《黑马点评》课程及相关学习记录。参考：<a href="https://redis.io/docs/latest/develop/data-types/streams/">Redis Streams</a>。</p><p><a href="#contents">返回文章目录</a></p></article>
+<article id="17-stream-new-pending" aria-labelledby="title-17"><header><p class="label">17 · Stream 消费组</p><h2 id="title-17">已经发到 80，为什么我答了 81？</h2><p>那道练习假设编号连续。我答 81，是在说下一条新消息；50 和 60 已经投过，只是还没确认。</p></header>
+<h3>把场景走一遍</h3><p>读取新消息和重读待确认记录要分别看。已投到 80 时，按题设下一条新消息是 81；50 和 60 则从对应的 pending 记录处理。真实 Stream ID 不必连续，81 只是这个例子的编号。</p>
+<h3>现在我怎么解释</h3><p>同一个消费组内多个消费者分摊任务；两个独立业务若需要各自完整处理一份，就不能简单当成同组两个工人。</p><p>我留给自己的问题：写库和短信都要收到同一条消息，消费者组怎么划分？</p><p class="source">学习来源：黑马程序员《黑马点评》课程及相关学习记录。参考：<a href="https://redis.io/docs/latest/develop/data-types/streams/">Redis Streams</a>。</p><p><a href="#contents">返回文章目录</a></p></article>
+<article id="18-stream-claim" aria-labelledby="title-18"><header><p class="label">18 · 消息接管</p><h2 id="title-18">消费者宕机后，谁来接手订单？</h2><p>看到「空闲超过多久」时，我联想到锁的看门狗，但待确认时间与锁的租期不是一回事。</p></header>
+<h3>把场景走一遍</h3><p>消费者 A 回来可以重读自己的待确认消息。若长时间没有处理，组内的 B 可以用 XAUTOCLAIM 认领超过空闲阈值的记录。认领不是生成一条新消息，而是把处理责任移给 B。</p>
+<h3>现在我怎么解释</h3><p>空闲时间不能证明 A 已经宕机。它也可能只是慢，晚一点还会恢复。所以最终的订单操作仍要能识别重复。</p><p>我留给自己的问题：只凭空闲 60 秒，能判断消费者是宕机还是写库很慢吗？</p><p class="source">学习来源：黑马程序员《黑马点评》课程及相关学习记录。参考：<a href="https://redis.io/docs/latest/develop/data-types/streams/">Redis Streams</a>。</p><p><a href="#contents">返回文章目录</a></p></article>
+<article id="19-stock-compensation" aria-labelledby="title-19"><header><p class="label">19 · 订单补偿</p><h2 id="title-19">重试一直失败，库存该退几次？</h2><p>我先想到维护一个已补偿的订单 ID 集合，补前查一下。但「查到了没有」和「要不要退」都不能靠这个集合单独回答。</p></header>
+<h3>把场景走一遍</h3><p>A、B 同时查到该订单未补偿，然后各返还一次，库存就多了一份。补偿应依赖明确的订单状态，返还和补偿标记要协调；跨 Redis 与数据库时，一次单库原子操作不能包住另一边的写入。</p>
+<h3>现在我怎么解释</h3><p>超时或没收到回执不等于没提交。先核对持久化结果、再决定是否补偿。这是设计推演，不是已经上线的实现。</p><p>我留给自己的问题：订单其实提交了，只是响应没回来，直接补偿会怎样？</p><p class="source">学习来源：黑马程序员《黑马点评》课程及相关学习记录。</p><p><a href="#contents">返回文章目录</a></p></article>
+<article id="20-order-timeline" aria-labelledby="title-20"><header><p class="label">20 · 秒杀流程复盘</p><h2 id="title-20">复盘：从一把锁到一笔到账订单</h2><p>我先记住了怎么重读 pending 和怎么认领，后来觉得沿一笔订单标出预扣、写库和确认，反而好判断失败后怎么办。</p></header>
+<h3>把场景走一遍</h3><p>Redis 脚本可以完成资格判断、预扣与入队，内部不被其他 Redis 命令插入。消费者随后提交 MySQL 事务，成功后才确认消息。提交后确认前中断，消息还能再投；用订单 ID 的唯一约束和数据库事务守住重复写入。</p>
+<h3>现在我怎么解释</h3><p>MySQL 回滚不会替你撤销 Redis 预扣，Redis 原子执行也覆盖不了后来的数据库事务。永久失败的补偿需要单独设计。</p><p>我留给自己的问题：在预扣后、提交后、确认后各中断一次，哪一步会重投，哪一步需要补偿？</p><p class="source">学习来源：黑马程序员《黑马点评》课程及相关学习记录。参考：<a href="https://redis.io/docs/latest/develop/data-types/streams/">Redis Streams</a>。</p><p><a href="#contents">返回文章目录</a></p></article>
+<article id="21-like-zset" aria-labelledby="title-21"><header><p class="label">21 · 有序集合</p><h2 id="title-21">一个点赞按钮为什么需要有序集合？</h2><p>只问某人点没点赞，Set 就够了。课程还要显示前几个点赞者，按顺序取人是另一回事。</p></header>
+<h3>把场景走一遍</h3><p>把用户 ID 做成员、点赞时间做分值。取最早几位和取最新几位是不同方向；同分条目还要说明怎么排，不能默认一个时间戳里也记录了真实先后。</p>
+<h3>现在我怎么解释</h3><p>Redis 能给一组有序 ID，不代表数据库批量取资料也会按它排序。可以按那组 ID 的顺序重新组装。</p><p>我留给自己的问题：批量查出五人的资料后，在哪里恢复点赞顺序？</p><p class="source">学习来源：黑马程序员《黑马点评》课程及相关学习记录。</p><p><a href="#contents">返回文章目录</a></p></article>
+<article id="22-follow-cache-state" aria-labelledby="title-22"><header><p class="label">22 · 关注关系</p><h2 id="title-22">查不到关注记录，能说没关注吗？</h2><p>我问的是：Redis 没有成员，究竟是没关注，还是数据库的记录还没加载？它们看起来都像空。</p></header>
+<h3>把场景走一遍</h3><p>若数据库是事实来源，在未确认缓存已经加载前，空结果只能触发回源，不能直接当作没关注。可以把已确认确实为空也记录下来，避免下一次又猜。</p>
+<h3>现在我怎么解释</h3><p>加载状态要跟集合更新和过期规则一起设计。数据库写成功但缓存写失败时，需要失效或修复的路径。</p><p>我留给自己的问题：关注数为零的用户，怎么避免每次回源，又不把未加载当零？</p><p class="source">学习来源：黑马程序员《黑马点评》课程及相关学习记录。</p><p><a href="#contents">返回文章目录</a></p></article>
+<article id="23-feed-cursor" aria-labelledby="title-23"><header><p class="label">23 · 滚动分页</p><h2 id="title-23">时间戳相同的动态，翻页时怎么不漏？</h2><p>推送列表如果用全局下标，前面插入新动态后，页边界会移动。改用时间戳后又碰到一个问题：很多动态可能同一时间发布。</p></header>
+<h3>把场景走一遍</h3><p>下一页按分值降序查询小于等于上页最小时间戳的记录，再跳过该分值下已经读过的条数。边界时间没变就累加，到更早的分值就从当前页重新计数。五条同分、每页两条，前两页的跳过量分别是 2 和 4。</p>
+<h3>现在我怎么解释</h3><p>推导依赖同分条目的相对顺序稳定；若边界内还会插删，单靠计数未必够，要考虑稳定次序与复合游标。</p><p>我留给自己的问题：读到第三页的最后一条同分动态后，什么时候重置游标的计数？</p><p class="source">学习来源：黑马程序员《黑马点评》课程及相关学习记录。</p><p><a href="#contents">返回文章目录</a></p></article>
+<article id="24-geo-candidates" aria-labelledby="title-24"><header><p class="label">24 · 附近商户</p><h2 id="title-24">附近商户查询到底省了哪一步？</h2><p>我曾把空间编码和距离计算混在一起。编码更像是先缩小候选范围，不是距离本身。</p></header>
+<h3>把场景走一遍</h3><p>不必对全部商户逐一算距离：先用空间索引找附近候选，再按实际半径判断。Redis 的 GEOSEARCH 可以按中心与半径查询。</p>
+<h3>现在我怎么解释</h3><p>网格的边不等于距离的边。边界另一侧的店铺也可能很近，因此不能把当前格子里的商户当作全部候选。</p><p>我留给自己的问题：两个商户在网格边界两边，为什么仍可能同时出现？</p><p class="source">学习来源：黑马程序员《黑马点评》课程及相关学习记录。参考：<a href="https://redis.io/docs/latest/commands/geosearch/">Redis GEOSEARCH</a>。</p><p><a href="#contents">返回文章目录</a></p></article>
+<article id="25-bitmap-hll" aria-labelledby="title-25"><header><p class="label">25 · 签到与访客</p><h2 id="title-25">签到与访客统计分别需要什么答案？</h2><p>我原来只想知道这两个设计能不能写进项目介绍。判断前先问清楚：功能需要精确知道某个对象，还是只需要一个总量估计？</p></header>
+<h3>把场景走一遍</h3><p>签到用每人每月一张位图，某天对应一个位，可以查那天签没签。访客统计如果只要估算去重人数，可以用 HyperLogLog，但它不能列出访问者名单。</p>
+<h3>现在我怎么解释</h3><p>跨月连续签到要读相邻月份；要查访客明细就得另存明细或选能查成员的数据结构。这里把两项都记作设计题，不写成已验证的上线经历。</p><p>我留给自己的问题：月初第一天查询连续签到，只读本月位图够吗？</p><p class="source">学习来源：黑马程序员《黑马点评》课程及相关学习记录。参考：<a href="https://redis.io/docs/latest/develop/data-types/probabilistic/hyperloglogs/">Redis HyperLogLog</a>。</p><p><a href="#contents">返回文章目录</a></p></article>
 </div></main><footer><div class="wrap">学习笔记 · 黑马点评系列</div></footer></body></html>
